@@ -44,7 +44,7 @@ public class SettingsActivity extends AppCompatActivity {
         findViewById(R.id.gamesButton).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(SettingsActivity.this, GameActivity.class));
+                startActivity(new Intent(SettingsActivity.this, FunActivity.class));
             }
         });
     }

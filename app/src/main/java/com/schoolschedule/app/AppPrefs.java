@@ -10,6 +10,7 @@ public class AppPrefs {
     private static final String KEY_REMINDERS = "reminders_enabled";
     private static final String KEY_HIGH_SCORE = "high_score";
     private static final String KEY_KOSADA = "kosada_unlocked";
+    private static final String KEY_V13 = "migration_v13";
 
     private static SharedPreferences prefs(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -53,5 +54,21 @@ public class AppPrefs {
 
     public static void setKosadaUnlocked(Context context, boolean value) {
         prefs(context).edit().putBoolean(KEY_KOSADA, value).apply();
+    }
+
+    public static boolean isV13Done(Context context) {
+        return prefs(context).getBoolean(KEY_V13, false);
+    }
+
+    public static void setV13Done(Context context, boolean value) {
+        prefs(context).edit().putBoolean(KEY_V13, value).apply();
+    }
+
+    public static int getInt(Context context, String key, int defaultValue) {
+        return prefs(context).getInt(key, defaultValue);
+    }
+
+    public static void setInt(Context context, String key, int value) {
+        prefs(context).edit().putInt(key, value).apply();
     }
 }

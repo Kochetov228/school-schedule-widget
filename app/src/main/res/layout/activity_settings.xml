@@ -145,7 +145,7 @@
                 android:id="@+id/gamesButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🎮  Мини-игра «Не проспи!»"
+                android:text="🎮  Игры и залипалки"
                 android:textColor="@color/textPrimary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -195,7 +195,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:padding="8dp"
-                android:text="Версия 1.2"
+                android:text="Версия 1.3"
                 android:textColor="@color/textSecondary"
                 android:textSize="12sp" />
 

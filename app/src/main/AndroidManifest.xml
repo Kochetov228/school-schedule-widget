@@ -36,6 +36,38 @@
             android:name=".GameActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".FunActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ReactionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MinesweeperActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SnakeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TicTacToeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SpinnerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NeonActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BubbleWrapActivity"
+            android:exported="false" />
+
         <receiver
             android:name=".ScheduleWidgetProvider"
             android:exported="true">

@@ -34,7 +34,31 @@ public class ScheduleStore {
         } catch (JSONException e) {
             e.printStackTrace();
         }
+
+        if (!AppPrefs.isV13Done(context)) {
+            boolean changed = false;
+            changed |= addIfMissing(result, new Lesson(6, 630, 800, "Айти", ""));
+            changed |= addIfMissing(result, new Lesson(1, 1140, 1245, "Зал", ""));
+            changed |= addIfMissing(result, new Lesson(3, 1140, 1245, "Зал", ""));
+            if (changed) {
+                save(context, result);
+            }
+            AppPrefs.setV13Done(context, true);
+        }
+
         return result;
+    }
+
+    private static boolean addIfMissing(List<Lesson> lessons, Lesson candidate) {
+        for (Lesson lesson : lessons) {
+            if (lesson.day == candidate.day
+                    && lesson.startMinutes == candidate.startMinutes
+                    && lesson.subject.equalsIgnoreCase(candidate.subject)) {
+                return false;
+            }
+        }
+        lessons.add(candidate);
+        return true;
     }
 
     /**

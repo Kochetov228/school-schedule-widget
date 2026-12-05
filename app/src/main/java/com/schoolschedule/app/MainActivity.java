@@ -106,7 +106,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.gamesButton).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, GameActivity.class));
+                startActivity(new Intent(MainActivity.this, FunActivity.class));
             }
         });
 

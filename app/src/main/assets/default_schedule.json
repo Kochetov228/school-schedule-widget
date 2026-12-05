@@ -36,5 +36,9 @@
   {"day":5,"start":695,"end":740,"subject":"Русский язык","room":""},
   {"day":5,"start":760,"end":805,"subject":"Литература","room":""},
   {"day":5,"start":815,"end":860,"subject":"Английский язык","room":"англ1"},
-  {"day":5,"start":870,"end":915,"subject":"Физика","room":""}
+  {"day":5,"start":870,"end":915,"subject":"Физика","room":""},
+
+  {"day":1,"start":1140,"end":1245,"subject":"Зал","room":""},
+  {"day":3,"start":1140,"end":1245,"subject":"Зал","room":""},
+  {"day":6,"start":630,"end":800,"subject":"Айти","room":""}
 ]
