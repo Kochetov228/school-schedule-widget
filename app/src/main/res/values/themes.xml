@@ -1,10 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SchoolSchedule" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.SchoolSchedule.Light" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/screenBackground</item>
         <item name="android:statusBarColor">@color/screenBackground</item>
-        <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@color/screenBackground</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.SchoolSchedule.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#7C8CFF</item>
+        <item name="colorOnPrimary">#101010</item>
+        <item name="android:windowBackground">@color/screenBackgroundDark</item>
+        <item name="android:statusBarColor">@color/screenBackgroundDark</item>
+        <item name="android:navigationBarColor">@color/screenBackgroundDark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.SchoolSchedule.Splash" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#07080C</item>
+        <item name="android:statusBarColor">#07080C</item>
+        <item name="android:navigationBarColor">#07080C</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

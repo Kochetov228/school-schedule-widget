@@ -5,6 +5,10 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -12,9 +16,6 @@ import android.widget.RemoteViews;
 import java.time.ZonedDateTime;
 import java.util.List;
 
-/**
- * Рисует виджет: заголовок, предмет, время и живой отсчёт через Chronometer.
- */
 public class WidgetUpdater {
 
     public static void updateAll(Context context) {
@@ -32,6 +33,9 @@ public class WidgetUpdater {
     public static void updateWidget(Context context, AppWidgetManager manager, int widgetId) {
         List<Lesson> lessons = ScheduleStore.load(context);
         ScheduleStatus status = ScheduleStatus.compute(lessons, ZonedDateTime.now());
+
+        AppTheme.Preset theme = AppTheme.preset(context);
+        int accent = AppTheme.accent(context);
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_schedule);
 
@@ -64,12 +68,27 @@ public class WidgetUpdater {
         views.setTextViewText(R.id.widget_subject, subject);
         views.setTextViewText(R.id.widget_time, timeLine);
 
-        // Живой отсчёт, если до события меньше 6 часов и оно сегодня.
+        int background = AppTheme.blend(theme.surface, accent, theme.dark ? 0.22f : 0.12f);
+        Bitmap bitmap = Bitmap.createBitmap(480, 260, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(background);
+        canvas.drawRoundRect(new RectF(0, 0, 480, 260), 32, 32, paint);
+        views.setImageViewBitmap(R.id.widget_bg_image, bitmap);
+
+        views.setTextColor(R.id.widget_title, theme.textSecondary);
+        views.setTextColor(R.id.widget_subject, theme.textPrimary);
+        views.setTextColor(R.id.widget_time, theme.textSecondary);
+        views.setTextColor(R.id.widget_countdown_label, theme.textSecondary);
+        views.setTextColor(R.id.widget_chronometer, accent);
+        views.setTextColor(R.id.widget_countdown_text, accent);
+        views.setTextColor(R.id.widget_brand, accent);
+
         long minutes = status.millis / 60_000L;
         boolean useChronometer = status.type == ScheduleStatus.TYPE_CURRENT
                 || (status.type == ScheduleStatus.TYPE_NEXT
-                    && status.dayOffset == 0
-                    && status.millis <= 6L * 60L * 60L * 1000L);
+                && status.dayOffset == 0
+                && status.millis <= 6L * 60L * 60L * 1000L);
 
         if (useChronometer) {
             views.setViewVisibility(R.id.widget_countdown_row, View.VISIBLE);

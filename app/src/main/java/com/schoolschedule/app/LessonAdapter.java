@@ -1,5 +1,6 @@
 package com.schoolschedule.app;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,11 +42,27 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         final Lesson lesson = items.get(position);
+        Context context = holder.itemView.getContext();
+        AppTheme.Preset theme = AppTheme.preset(context);
+        int accent = AppTheme.accent(context);
 
+        holder.itemView.setBackground(AppTheme.rounded(context, theme.surface, 16));
         holder.number.setText(String.valueOf(position + 1));
+        holder.number.setTextColor(accent);
+        holder.number.setBackground(AppTheme.rounded(
+                context,
+                AppTheme.blend(theme.surface, accent, 0.16f),
+                1000
+        ));
+
         holder.start.setText(lesson.startText());
         holder.end.setText(lesson.endText());
         holder.subject.setText(lesson.subject);
+
+        holder.start.setTextColor(theme.textPrimary);
+        holder.end.setTextColor(theme.textSecondary);
+        holder.subject.setTextColor(theme.textPrimary);
+        holder.room.setTextColor(theme.textSecondary);
 
         if (lesson.room == null || lesson.room.trim().isEmpty()) {
             holder.room.setVisibility(View.GONE);
