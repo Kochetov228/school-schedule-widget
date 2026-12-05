@@ -1,0 +1,40 @@
+[
+  {"day":1,"start":510,"end":555,"subject":"Классный час","room":"биологии"},
+  {"day":1,"start":570,"end":615,"subject":"Информатика","room":"инф1"},
+  {"day":1,"start":630,"end":675,"subject":"Геометрия","room":""},
+  {"day":1,"start":695,"end":740,"subject":"Английский язык","room":"англ1"},
+  {"day":1,"start":760,"end":805,"subject":"Алгебра","room":""},
+  {"day":1,"start":815,"end":860,"subject":"История","room":""},
+  {"day":1,"start":870,"end":915,"subject":"Изобразительное искусство","room":""},
+
+  {"day":2,"start":510,"end":555,"subject":"Русский язык","room":""},
+  {"day":2,"start":570,"end":615,"subject":"История","room":""},
+  {"day":2,"start":630,"end":675,"subject":"Литература","room":""},
+  {"day":2,"start":695,"end":740,"subject":"Физическая культура","room":""},
+  {"day":2,"start":760,"end":805,"subject":"Физика","room":""},
+  {"day":2,"start":815,"end":860,"subject":"Алгебра","room":""},
+  {"day":2,"start":870,"end":915,"subject":"Английский язык","room":"англ1"},
+
+  {"day":3,"start":510,"end":555,"subject":"Биология","room":""},
+  {"day":3,"start":570,"end":615,"subject":"Английский язык","room":"англ1"},
+  {"day":3,"start":630,"end":675,"subject":"Русский язык","room":""},
+  {"day":3,"start":695,"end":740,"subject":"География","room":""},
+  {"day":3,"start":760,"end":805,"subject":"Геометрия","room":""},
+  {"day":3,"start":815,"end":860,"subject":"Русский язык","room":""},
+
+  {"day":4,"start":510,"end":555,"subject":"Труд (технология)","room":"мал"},
+  {"day":4,"start":570,"end":615,"subject":"Труд (технология)","room":"мал"},
+  {"day":4,"start":630,"end":675,"subject":"Алгебра","room":""},
+  {"day":4,"start":695,"end":740,"subject":"Английский язык","room":"англ1"},
+  {"day":4,"start":760,"end":805,"subject":"Физическая культура","room":""},
+  {"day":4,"start":815,"end":860,"subject":"География","room":""},
+  {"day":4,"start":920,"end":965,"subject":"Россия — мои горизонты","room":"76"},
+
+  {"day":5,"start":510,"end":555,"subject":"Вероятность и статистика","room":""},
+  {"day":5,"start":570,"end":615,"subject":"Музыка","room":""},
+  {"day":5,"start":630,"end":675,"subject":"История","room":""},
+  {"day":5,"start":695,"end":740,"subject":"Русский язык","room":""},
+  {"day":5,"start":760,"end":805,"subject":"Литература","room":""},
+  {"day":5,"start":815,"end":860,"subject":"Английский язык","room":"англ1"},
+  {"day":5,"start":870,"end":915,"subject":"Физика","room":""}
+]

@@ -21,6 +21,9 @@ public class ScheduleStore {
 
     public static List<Lesson> load(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (!prefs.contains(KEY)) {
+            seedFromAssets(context, prefs);
+        }
         String raw = prefs.getString(KEY, "[]");
         List<Lesson> result = new ArrayList<>();
         try {
@@ -32,6 +35,31 @@ public class ScheduleStore {
             e.printStackTrace();
         }
         return result;
+    }
+
+    /**
+     * При самом первом запуске (когда пользователь ещё ничего не сохранял)
+     * подставляет расписание из assets/default_schedule.json.
+     * Если пользователь уже что-то сохранял, ключ KEY существует и подстановка не происходит.
+     */
+    private static void seedFromAssets(Context context, SharedPreferences prefs) {
+        String json = "[]";
+        try {
+            java.io.InputStream is = context.getAssets().open("default_schedule.json");
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int read;
+            while ((read = is.read(buffer)) != -1) {
+                bos.write(buffer, 0, read);
+            }
+            is.close();
+            String candidate = bos.toString("UTF-8");
+            new JSONArray(candidate);
+            json = candidate;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        prefs.edit().putString(KEY, json).apply();
     }
 
     public static void save(Context context, List<Lesson> lessons) {
